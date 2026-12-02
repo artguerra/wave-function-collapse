@@ -19,21 +19,23 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
     <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
       html, body {
-        height: 100%;
         width: 100%;
         margin: 0;
         font-family: "Segoe UI", sans-serif;
         background-color: #1e1e1e;
         color: #e0e0e0;
-        display: flex;
-        overflow: hidden;
+        overflow-x: hidden;
       }
 
       #app-container {
         display: flex;
         width: 100%;
-        height: 100%;
+        height: 100vh;
       }
 
       #controls {
@@ -141,6 +143,68 @@
         border-radius: 4px;
         font-size: 1.1rem;
         pointer-events: none;
+      }
+
+      #report-pill {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background-color: #252526;
+        color: #e0e0e0;
+        border: 1px solid #3e3e42;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        transition: background 0.1s, border-color 0.1s;
+      }
+
+      #report-pill:hover {
+        background-color: #007acc;
+        border-color: #007acc;
+        color: white;
+      }
+
+      #report-section {
+        width: 100%;
+        height: 100vh;
+        box-sizing: border-box;
+        border-top: 1px solid #3e3e42;
+        padding: 24px 40px 40px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      #report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      #report-header h2 {
+        margin: 0;
+      }
+
+      #report-header a {
+        color: #007acc;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      #report-header a:hover {
+        text-decoration: underline;
+      }
+
+      #report-frame {
+        flex-grow: 1;
+        width: 100%;
+        border: 2px solid #3e3e42;
+        border-radius: 4px;
+        background-color: #252526;
       }
 
       #preview-section {
@@ -261,6 +325,7 @@
       <div id="main-canvas-wrapper" class="canvas-wrapper dotted-bg">
         <canvas id="main-canvas"></canvas>
         <canvas id="flow-overlay-canvas"></canvas>
+        <a id="report-pill" href="#report-section">Research Report ↓</a>
         <div id="status">Ready</div>
       </div>
 
@@ -291,6 +356,15 @@
       </div>
 
     </div>
+
+    <section id="report-section" class="dotted-bg">
+      <div id="report-header">
+        <h2>Research Report</h2>
+        <a href="#app-container">Back to top ↑</a>
+      </div>
+      <iframe id="report-frame" title="WFC Texture Synthesis Research Report"></iframe>
+    </section>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

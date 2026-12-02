@@ -20,6 +20,7 @@ import imgPlatformer from "@assets/platformer.png";
 import tilesetCastle from "@assets/tilesets/castle/castle.xml?raw";
 import tilesetCircuit from "@assets/tilesets/circuit/circuit.xml?raw";
 import tilesetSummer from "@assets/tilesets/summer/summer.xml?raw";
+import reportPdf from "@assets/wfc_texture_synthesis.pdf";
 
 const BASE_TILESET_PATH = "assets/tilesets";
 
@@ -84,6 +85,9 @@ const ui = {
   resetFlowBtn: document.querySelector("#reset-flow-btn") as HTMLButtonElement,
   flowPreviewCanvas: document.querySelector("#flow-preview-canvas") as HTMLCanvasElement,
   flowOverlayCanvas: document.querySelector("#flow-overlay-canvas") as HTMLCanvasElement,
+
+  // report
+  reportFrame: document.querySelector("#report-frame") as HTMLIFrameElement,
 };
 
 // WFC global references
@@ -120,6 +124,8 @@ const wfc: State = {
 };
 
 function initUI() {
+  ui.reportFrame.src = reportPdf;
+
   // speed control
   ui.speedRange.addEventListener("input", () => {
     ui.speedVal.innerText = ui.speedRange.value;
