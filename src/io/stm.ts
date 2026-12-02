@@ -29,10 +29,15 @@ const CARDINALITY: Record<string, number> = {
 export async function createStmTileset(
   xml: string, tilesDir: string,
   generateSymmetries: boolean = true,
+  tileUrls?: Record<string, string>,
   inferNeighborhood: boolean = false,
   inferredNeighborhoodWidth: number = 1,
   inferrenceTolerance: number = 40
 ): Promise<{ tileset: Tileset, tileSize: number }> {
+  const resolveUrl = (fileName: string) => {
+    const path = `${tilesDir}/${fileName}`;
+    return tileUrls?.[path] ?? path;
+  };
   const parser = new DOMParser();
   const doc = parser.parseFromString(xml, "text/xml");
 
@@ -56,7 +61,7 @@ export async function createStmTileset(
     tileNameMap.set(name, { firstIdx: tiles.length, sym });
     
     if (generateSymmetries) {
-      const png = await decodePNG(`${tilesDir}/${name}.png`);
+      const png = await decodePNG(resolveUrl(`${name}.png`));
       if (tileSize == -1) tileSize = png.width;
       else assert(tileSize == png.width, "All the tiles should have the same size.");
       
@@ -72,7 +77,7 @@ export async function createStmTileset(
       }
     } else {
       for (let i = 0; i < cardinality; ++i) {
-        const png = await decodePNG(`${tilesDir}/${name} ${i}.png`);
+        const png = await decodePNG(resolveUrl(`${name} ${i}.png`));
 
         if (tileSize == -1) tileSize = png.width;
         else assert(tileSize == png.width, "All the tiles should have the same size.");

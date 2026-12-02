@@ -22,7 +22,12 @@ import tilesetCircuit from "@assets/tilesets/circuit/circuit.xml?raw";
 import tilesetSummer from "@assets/tilesets/summer/summer.xml?raw";
 import reportPdf from "@assets/wfc_texture_synthesis.pdf";
 
-const BASE_TILESET_PATH = "assets/tilesets";
+const BASE_TILESET_PATH = "/assets/tilesets";
+
+const TILESET_IMAGES = import.meta.glob<string>("/assets/tilesets/**/*.png", {
+  eager: true,
+  import: "default",
+});
 
 const IMAGES_OVERLAPPING: Record<string, string> = {
   "Magic Office": imgOffice,
@@ -508,7 +513,7 @@ async function loadTileset() {
       wfc.tileset = await createOverlappingTileset(IMAGES_OVERLAPPING[imgKey], tileSize, symmetry);
     } else {
       const stm = TILESETS_STM[imgKey];
-      const res = await createStmTileset(stm.definition, stm.dirPath, stm.genSym);
+      const res = await createStmTileset(stm.definition, stm.dirPath, stm.genSym, TILESET_IMAGES);
 
       wfc.tileset = res.tileset;
     }

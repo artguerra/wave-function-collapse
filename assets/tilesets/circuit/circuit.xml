@@ -6,7 +6,7 @@
     <tile name="corner" symmetry="L" weight="10.0"/>
     <tile name="substrate" symmetry="X" weight="2.0"/>
     <tile name="t" symmetry="T" weight="0.1"/>
-    <tile name="track" symmetry="I" weight="2.0"/>
+    <tile name="rail" symmetry="I" weight="2.0"/>
     <tile name="transition" symmetry="T" weight="0.4"/>
     <tile name="turn" symmetry="L" weight="1.0"/>
     <tile name="viad" symmetry="I" weight="0.1"/>
@@ -21,7 +21,7 @@
     <neighbor left="bridge 1" right="connection 1"/>
     <neighbor left="bridge 1" right="t 2"/>
     <neighbor left="bridge 1" right="t 3"/>
-    <neighbor left="bridge 1" right="track 1"/>
+    <neighbor left="bridge 1" right="rail 1"/>
     <neighbor left="bridge" right="transition 1"/>
     <neighbor left="bridge 1" right="turn 1"/>
     <neighbor left="bridge 1" right="viad"/>
@@ -33,11 +33,11 @@
     <neighbor left="connection" right="corner"/>
     <neighbor left="t 1" right="connection 1"/>
     <neighbor left="t 2" right="connection 1"/>
-    <neighbor left="track 1" right="connection 1"/>
+    <neighbor left="rail 1" right="connection 1"/>
     <neighbor left="turn" right="connection 1"/>
     <neighbor left="substrate" right="corner 1"/>
     <neighbor left="t 3" right="corner 1"/>
-    <neighbor left="track" right="corner 1"/>
+    <neighbor left="rail" right="corner 1"/>
     <neighbor left="transition 2" right="corner 1"/>
     <neighbor left="transition" right="corner 1"/>
     <neighbor left="turn 1" right="corner 1"/>
@@ -49,7 +49,7 @@
     <neighbor left="wire 1" right="corner 1"/>
     <neighbor left="substrate" right="substrate"/>
     <neighbor left="substrate" right="t 1"/>
-    <neighbor left="substrate" right="track"/>
+    <neighbor left="substrate" right="rail"/>
     <neighbor left="substrate" right="transition 2"/>
     <neighbor left="substrate" right="turn"/>
     <neighbor left="substrate" right="viad 1"/>
@@ -61,9 +61,9 @@
     <neighbor left="t 1" right="t 2"/>
     <neighbor left="t 2" right="t 2"/>
     <neighbor left="t 2" right="t"/>
-    <neighbor left="t 3" right="track"/>
-    <neighbor left="t 1" right="track 1"/>
-    <neighbor left="t 2" right="track 1"/>
+    <neighbor left="t 3" right="rail"/>
+    <neighbor left="t 1" right="rail 1"/>
+    <neighbor left="t 2" right="rail 1"/>
     <neighbor left="t 1" right="transition 3"/>
     <neighbor left="t 3" right="transition 2"/>
     <neighbor left="t 2" right="transition 3"/>
@@ -79,18 +79,18 @@
     <neighbor left="vias 1" right="t 1"/>
     <neighbor left="vias 2" right="t 1"/>
     <neighbor left="wire 1" right="t 1"/>
-    <neighbor left="track" right="track"/>
-    <neighbor left="track 1" right="track 1"/>
-    <neighbor left="track 1" right="transition 3"/>
-    <neighbor left="track" right="transition 2"/>
-    <neighbor left="track" right="turn"/>
-    <neighbor left="track 1" right="turn 1"/>
-    <neighbor left="track" right="viad 1"/>
-    <neighbor left="track 1" right="viad"/>
-    <neighbor left="track" right="vias 2"/>
-    <neighbor left="track" right="vias 3"/>
-    <neighbor left="track 1" right="vias 1"/>
-    <neighbor left="track" right="wire 1"/>
+    <neighbor left="rail" right="rail"/>
+    <neighbor left="rail 1" right="rail 1"/>
+    <neighbor left="rail 1" right="transition 3"/>
+    <neighbor left="rail" right="transition 2"/>
+    <neighbor left="rail" right="turn"/>
+    <neighbor left="rail 1" right="turn 1"/>
+    <neighbor left="rail" right="viad 1"/>
+    <neighbor left="rail 1" right="viad"/>
+    <neighbor left="rail" right="vias 2"/>
+    <neighbor left="rail" right="vias 3"/>
+    <neighbor left="rail 1" right="vias 1"/>
+    <neighbor left="rail" right="wire 1"/>
     <neighbor left="transition 2" right="turn"/>
     <neighbor left="transition" right="turn"/>
     <neighbor left="transition 1" right="turn 1"/>
@@ -129,7 +129,7 @@
     <neighbor left="t" right="dskew"/>
     <neighbor left="t 2" right="dskew"/>
     <neighbor left="t 1" right="dskew"/>
-    <neighbor left="track 1" right="dskew"/>
+    <neighbor left="rail 1" right="dskew"/>
     <neighbor left="transition 1" right="dskew"/>
     <neighbor left="turn 3" right="dskew"/>
     <neighbor left="viad" right="dskew"/>
@@ -147,8 +147,8 @@
     <neighbor left="t" right="skew 2"/>
     <neighbor left="t 2" right="skew 2"/>
     <neighbor left="t 1" right="skew 2"/>
-    <neighbor left="track" right="skew"/>
-    <neighbor left="track 1" right="skew 2"/>
+    <neighbor left="rail" right="skew"/>
+    <neighbor left="rail 1" right="skew 2"/>
     <neighbor left="transition" right="skew"/>
     <neighbor left="transition 1" right="skew 2"/>
     <neighbor left="turn 1" right="skew"/>
@@ -170,7 +170,7 @@
       <tile name="corner"/>
       <tile name="substrate"/>
       <tile name="t"/>
-      <tile name="track"/>
+      <tile name="rail"/>
       <tile name="transition"/>
       <tile name="viad"/>
       <tile name="vias"/>

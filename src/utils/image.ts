@@ -11,6 +11,7 @@ type PngResponse = {
 
 export async function decodePNG(url: string): Promise<PngResponse> {
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch image ${url}: ${res.status} ${res.statusText}`);
   const data = await res.blob();
 
   const dec = new ImageDecoder({ data: data.stream(), type: "image/png" });
